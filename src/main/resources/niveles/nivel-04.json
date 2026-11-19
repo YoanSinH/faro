@@ -1,0 +1,23 @@
+{
+  "id": 4,
+  "nombre": "La vuelta",
+  "tablero": 7,
+  "energia": 25,
+  "bloques": 21,
+  "optimo": 17,
+  "objetivo": {
+    "faros": 2,
+    "volverALaBase": true
+  },
+  "direccion": "E",
+  "mapa": [
+    ".......",
+    ".......",
+    ".B..F..",
+    "...#...",
+    ".......",
+    "...F...",
+    "......."
+  ],
+  "descripcion": "Un faro de cada lado de la roca. El camino de vuelta no es el de ida."
+}

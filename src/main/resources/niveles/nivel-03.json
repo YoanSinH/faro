@@ -1,0 +1,23 @@
+{
+  "id": 3,
+  "nombre": "Dos luces",
+  "tablero": 7,
+  "energia": 20,
+  "bloques": 19,
+  "optimo": 15,
+  "objetivo": {
+    "faros": 2,
+    "volverALaBase": true
+  },
+  "direccion": "E",
+  "mapa": [
+    ".......",
+    ".......",
+    ".B...F.",
+    ".......",
+    "...F...",
+    ".......",
+    "......."
+  ],
+  "descripcion": "Dos faros en extremos opuestos: el orden de las acciones empieza a importar."
+}

@@ -1,0 +1,22 @@
+{
+  "id": 6,
+  "nombre": "La vuelta larga",
+  "tablero": 6,
+  "energia": 35,
+  "bloques": 26,
+  "optimo": 22,
+  "objetivo": {
+    "faros": 3,
+    "volverALaBase": true
+  },
+  "direccion": "E",
+  "mapa": [
+    ".......",
+    "..F..F.",
+    "...#...",
+    ".B.#...",
+    "...~F..",
+    "......."
+  ],
+  "descripcion": "Nivel de cierre del capitulo: tres faros y un regreso largo por el borde."
+}

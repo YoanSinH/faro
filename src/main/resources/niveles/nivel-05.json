@@ -1,0 +1,23 @@
+{
+  "id": 5,
+  "nombre": "El pasillo",
+  "tablero": 7,
+  "energia": 30,
+  "bloques": 23,
+  "optimo": 19,
+  "objetivo": {
+    "faros": 3,
+    "volverALaBase": true
+  },
+  "direccion": "E",
+  "mapa": [
+    ".......",
+    ".......",
+    ".B.....",
+    ".......",
+    "..F.F.F",
+    ".......",
+    "......."
+  ],
+  "descripcion": "Tres faros alineados. Se resuelve, pero se escribe mucho: es el nivel que prepara el bucle."
+}

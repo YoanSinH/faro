@@ -1,0 +1,21 @@
+{
+  "id": 2,
+  "nombre": "El desvio",
+  "tablero": 5,
+  "energia": 15,
+  "bloques": 16,
+  "optimo": 12,
+  "objetivo": {
+    "faros": 1,
+    "volverALaBase": true
+  },
+  "direccion": "E",
+  "mapa": [
+    ".....",
+    ".....",
+    ".B#F.",
+    ".....",
+    "....."
+  ],
+  "descripcion": "Una roca corta el camino. Hay que rodearla y volver por el mismo lado."
+}

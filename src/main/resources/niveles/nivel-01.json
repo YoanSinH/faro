@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "nombre": "El primer paso",
+  "tablero": 5,
+  "energia": 10,
+  "bloques": 11,
+  "optimo": 7,
+  "objetivo": {
+    "faros": 1,
+    "volverALaBase": true
+  },
+  "direccion": "E",
+  "mapa": [
+    ".....",
+    ".....",
+    ".B..F",
+    ".....",
+    "....."
+  ],
+  "descripcion": "Una linea recta. Avanzar, encender y volver: el nivel que ensena los cuatro bloques del capitulo."
+}
