@@ -1,0 +1,81 @@
+/* FARO - tema de la interfaz. Todos los colores viven aca. */
+.root {
+    -fx-font-family: "Helvetica Neue";
+    -fx-background-color: #0b1622;
+}
+.pantalla { -fx-background-color: #0b1622; }
+
+.titulo-marca {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 76px; -fx-text-fill: #f2f6fa; -fx-font-weight: bold;
+}
+.subtitulo-marca { -fx-font-size: 12px; -fx-text-fill: #f0a93b; -fx-font-weight: bold; }
+.lema { -fx-font-size: 13px; -fx-text-fill: #9fb3c6; }
+.pie { -fx-font-size: 10px; -fx-text-fill: #7d93a8; }
+
+.boton-principal {
+    -fx-background-color: #f0a93b; -fx-text-fill: #1b1206;
+    -fx-font-size: 13px; -fx-font-weight: bold;
+    -fx-padding: 12 24 12 24; -fx-background-radius: 6; -fx-cursor: hand;
+}
+.boton-principal:hover { -fx-background-color: #f7bd63; }
+.boton-secundario {
+    -fx-background-color: transparent; -fx-text-fill: #c3d4e2;
+    -fx-border-color: #3a5568; -fx-border-radius: 6; -fx-background-radius: 6;
+    -fx-font-size: 11px; -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18; -fx-cursor: hand;
+}
+.boton-secundario:hover { -fx-border-color: #f0a93b; -fx-text-fill: #f2f6fa; }
+
+.panel {
+    -fx-background-color: #111f2c; -fx-background-radius: 8;
+    -fx-border-color: #22374b; -fx-border-radius: 8;
+}
+.etiqueta-gris { -fx-font-size: 9px; -fx-text-fill: #7d93a8; -fx-font-weight: bold; }
+.valor { -fx-font-size: 15px; -fx-text-fill: #cfe0ee; -fx-font-weight: bold; }
+.valor-ambar { -fx-font-size: 15px; -fx-text-fill: #f0a93b; -fx-font-weight: bold; }
+.nivel-nombre { -fx-font-family: "Georgia"; -fx-font-size: 18px; -fx-text-fill: #cfe0ee; }
+.texto { -fx-font-size: 12px; -fx-text-fill: #cfe0ee; }
+.texto-tenue { -fx-font-size: 11px; -fx-text-fill: #7d93a8; }
+
+.bloque {
+    -fx-background-color: #1a2f3f; -fx-background-radius: 5;
+    -fx-border-color: #22374b; -fx-border-radius: 5;
+    -fx-padding: 6 10 6 10; -fx-cursor: hand;
+}
+.bloque:hover { -fx-background-color: #22384a; }
+.bloque .texto-bloque { -fx-font-size: 12px; -fx-text-fill: #cfe0ee; }
+.bloque-activo { -fx-background-color: #3a2c14; -fx-border-color: #f0a93b; }
+.bloque-activo .texto-bloque { -fx-text-fill: #f7d69a; }
+.bloque-numero { -fx-font-size: 9px; -fx-text-fill: #7d93a8; }
+.paleta .bloque { -fx-background-color: #16283a; }
+
+.tarjeta-nivel {
+    -fx-background-color: #16283a; -fx-background-radius: 8;
+    -fx-border-color: #22374b; -fx-border-radius: 8; -fx-cursor: hand;
+    -fx-padding: 14;
+}
+.tarjeta-nivel:hover { -fx-border-color: #f0a93b; }
+.estrellas { -fx-font-size: 16px; -fx-text-fill: #f0a93b; }
+.estrellas-vacio { -fx-font-size: 16px; -fx-text-fill: #3f5c73; }
+
+.aviso {
+    -fx-background-color: #1d3a34; -fx-background-radius: 6;
+    -fx-border-color: #35c3b0; -fx-border-radius: 6;
+    -fx-padding: 8 14 8 14; -fx-font-size: 11px; -fx-text-fill: #a9ece0;
+}
+.aviso-error {
+    -fx-background-color: #3a1d1d; -fx-border-color: #d47a8a;
+    -fx-text-fill: #f0b8c0;
+}
+
+.velo { -fx-background-color: rgba(5, 11, 18, 0.78); }
+.tarjeta-resultado {
+    -fx-background-color: #111f2c; -fx-background-radius: 10;
+    -fx-border-color: #2b4256; -fx-border-radius: 10; -fx-padding: 26 34 26 34;
+}
+.rotulo { -fx-font-size: 10px; -fx-text-fill: #35c3b0; -fx-font-weight: bold; }
+.tabla { -fx-background-color: transparent; -fx-control-inner-background: #111f2c; }
+.tabla .column-header-background { -fx-background-color: #16283a; }
+.tabla .column-header .label { -fx-text-fill: #7d93a8; -fx-font-size: 10px; }
+.tabla .cell { -fx-text-fill: #cfe0ee; -fx-font-size: 12px; }
