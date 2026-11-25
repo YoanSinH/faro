@@ -14,13 +14,27 @@ import java.util.Optional;
 
 /**
  * La cara visible de la Entrega 2: una consola que lista los niveles, los dibuja, los resuelve
- * y verifica que todos tengan solucion. La interfaz JavaFX llega en la Entrega 3.
+ * y verifica que todos tengan solucion.
+ *
+ * <p>La interfaz JavaFX llega en la Entrega 3, pero el motor ya expone todo lo que la vista
+ * necesita: un interprete que avanza de a un paso y un contexto que dice donde esta cada cosa.</p>
  */
 public final class App {
 
+    /**
+     * Clase de arranque: no se instancia.
+     */
     private App() {
     }
 
+    /**
+     * Punto de entrada de la consola.
+     *
+     * <p>Acepta un comando como primer argumento: {@code listar}, {@code mostrar}, {@code
+     * resolver} o {@code verificar}. Sin argumentos muestra la ayuda.</p>
+     *
+     * @param args comando y, cuando hace falta, el numero de nivel
+     */
     public static void main(String[] args) {
         LectorNiveles lector = new LectorNiveles();
         List<Nivel> niveles = lector.cargarTodos();
@@ -35,6 +49,9 @@ public final class App {
         }
     }
 
+    /**
+     * Imprime la ayuda de la consola.
+     */
     private static void ayuda() {
         System.out.println("""
                 FARO - motor del juego (Entrega 2)
@@ -48,6 +65,11 @@ public final class App {
                 """);
     }
 
+    /**
+     * Imprime una tabla con todos los niveles.
+     *
+     * @param niveles niveles cargados
+     */
     private static void listar(List<Nivel> niveles) {
         System.out.printf("%-3s %-18s %-6s %-6s %-8s %-8s %-6s%n",
                 "ID", "NIVEL", "TABLERO", "FAROS", "ENERGIA", "BLOQUES", "OPTIMO");
@@ -60,6 +82,12 @@ public final class App {
         }
     }
 
+    /**
+     * Dibuja el tablero inicial de un nivel y sus datos.
+     *
+     * @param niveles niveles cargados
+     * @param args    argumentos de la consola, con el numero de nivel en la segunda posicion
+     */
     private static void mostrar(List<Nivel> niveles, String[] args) {
         Nivel nivel = buscar(niveles, args);
         System.out.println();
@@ -80,6 +108,12 @@ public final class App {
         System.out.println("Leyenda: B base  F faro  # roca  ~ agua  . tierra");
     }
 
+    /**
+     * Busca la solucion mas corta de un nivel y la ejecuta para comprobar que gana.
+     *
+     * @param niveles niveles cargados
+     * @param args    argumentos de la consola, con el numero de nivel en la segunda posicion
+     */
     private static void resolver(List<Nivel> niveles, String[] args) {
         Nivel nivel = buscar(niveles, args);
         Solucionador solucionador = new Solucionador(nivel);
@@ -105,6 +139,11 @@ public final class App {
                 + " en " + resultado.pasos() + " pasos.");
     }
 
+    /**
+     * Resuelve y ejecuta los seis niveles, e informa si alguno tiene problemas.
+     *
+     * @param niveles niveles cargados
+     */
     private static void verificar(List<Nivel> niveles) {
         System.out.println();
         System.out.printf("%-3s %-18s %-10s %-10s %-8s %s%n",
@@ -140,6 +179,12 @@ public final class App {
         }
     }
 
+    /**
+     * Traduce una accion del solucionador al nombre del bloque.
+     *
+     * @param accion accion a traducir
+     * @return el nombre legible del bloque
+     */
     private static String nombreDe(Solucionador.Accion accion) {
         return switch (accion) {
             case GIRAR_IZQ -> "girar izq";
@@ -149,6 +194,14 @@ public final class App {
         };
     }
 
+    /**
+     * Busca un nivel por el numero que viene en los argumentos.
+     *
+     * @param niveles niveles cargados
+     * @param args    argumentos de la consola
+     * @return el nivel pedido
+     * @throws IllegalArgumentException si falta el numero o no existe ese nivel
+     */
     private static Nivel buscar(List<Nivel> niveles, String[] args) {
         if (args.length < 2) {
             throw new IllegalArgumentException("Falta el id del nivel. Ejemplo: mostrar 3");

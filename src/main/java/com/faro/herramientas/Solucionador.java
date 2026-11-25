@@ -9,31 +9,69 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 
 /**
- * Busca la solucion mas corta de un nivel (cantidad de acciones) por busqueda en anchura.
+ * Busca la solucion mas corta de un nivel por busqueda en anchura.
  *
- * Se usa para validar los niveles antes de publicarlos: si un nivel no tiene solucion dentro de
- * la energia disponible, la prueba falla y el nivel no sale.
+ * <p>Se usa para validar los niveles antes de publicarlos: si un nivel no tiene solucion dentro
+ * de la energia disponible, la prueba falla y el nivel no sale. Tambien comprueba que el optimo
+ * declarado sea realmente el minimo, porque la busqueda por anchura garantiza la primera
+ * solucion encontrada es la de menos acciones.</p>
  */
 public final class Solucionador {
 
-    public enum Accion { GIRAR_IZQ, GIRAR_DER, AVANZAR, ENCENDER }
+    /** Las cuatro acciones posibles durante la busqueda. */
+    public enum Accion {
+        /** Girar 90 grados a la izquierda. */
+        GIRAR_IZQ,
+        /** Girar 90 grados a la derecha. */
+        GIRAR_DER,
+        /** Avanzar una celda. */
+        AVANZAR,
+        /** Encender el faro de enfrente. */
+        ENCENDER
+    }
 
+    /**
+     * Una solucion encontrada.
+     *
+     * @param acciones     acciones en orden de ejecucion
+     * @param energiaUsada energia que consume la ruta
+     */
     public record Solucion(List<Accion> acciones, int energiaUsada) {
+
+        /**
+         * Devuelve la cantidad de acciones de la solucion.
+         *
+         * @return el largo de la ruta
+         */
         public int pasos() {
             return acciones.size();
         }
     }
 
+    /**
+     * Estado del mundo durante la busqueda: posicion, orientacion y faros encendidos.
+     *
+     * @param fila      fila del farero
+     * @param columna   columna del farero
+     * @param direccion orientacion
+     * @param mascara   faros encendidos como mascara de bits
+     */
     private record Estado(int fila, int columna, Direccion direccion, int mascara) {
     }
 
+    /**
+     * Nodo del arbol de busqueda, con puntero al padre para reconstruir el camino.
+     *
+     * @param estado  estado que representa
+     * @param energia energia consumida hasta llegar
+     * @param padre   nodo anterior
+     * @param accion  accion que llevo hasta este nodo
+     */
     private record Nodo(Estado estado, int energia, Nodo padre, Accion accion) {
     }
 
@@ -42,6 +80,11 @@ public final class Solucionador {
     private final List<Posicion> faros;
     private final int objetivoMascara;
 
+    /**
+     * Prepara la busqueda para un nivel.
+     *
+     * @param nivel nivel que se quiere resolver
+     */
     public Solucionador(Nivel nivel) {
         this.nivel = nivel;
         this.tablero = nivel.tablero();
@@ -49,6 +92,15 @@ public final class Solucionador {
         this.objetivoMascara = (1 << faros.size()) - 1;
     }
 
+    /**
+     * Busca la ruta mas corta que completa el nivel.
+     *
+     * <p>Explora en anchura y recuerda, para cada estado, la menor energia con la que se llego.
+     * Un estado que se alcanza con menos energia puede volver a encolarse, porque deja mas
+     * margen para el resto de la ruta.</p>
+     *
+     * @return la solucion, o vacio si el nivel no se puede completar con esa energia
+     */
     public Optional<Solucion> resolver() {
         Estado inicial = new Estado(nivel.inicio().fila(), nivel.inicio().columna(),
                 nivel.direccionInicial(), 0);
@@ -80,6 +132,13 @@ public final class Solucionador {
         return Optional.empty();
     }
 
+    /**
+     * Aplica una accion a un nodo y devuelve el nodo resultante.
+     *
+     * @param nodo   nodo de partida
+     * @param accion accion que se aplica
+     * @return el nodo siguiente, o {@code null} si la accion no es posible
+     */
     private Nodo aplicar(Nodo nodo, Accion accion) {
         Estado e = nodo.estado;
         Posicion posicion = new Posicion(e.fila, e.columna);
@@ -109,6 +168,12 @@ public final class Solucionador {
         };
     }
 
+    /**
+     * Indica si un estado cumple el objetivo del nivel.
+     *
+     * @param estado estado a evaluar
+     * @return {@code true} si estan todos los faros y, cuando corresponde, el farero esta en la base
+     */
     private boolean esObjetivo(Estado estado) {
         if (estado.mascara != objetivoMascara) {
             return false;
@@ -117,6 +182,12 @@ public final class Solucionador {
                 || (estado.fila == tablero.base().fila() && estado.columna == tablero.base().columna());
     }
 
+    /**
+     * Reconstruye el camino desde la raiz hasta un nodo.
+     *
+     * @param nodo nodo final
+     * @return las acciones en orden de ejecucion
+     */
     private List<Accion> camino(Nodo nodo) {
         List<Accion> acciones = new ArrayList<>();
         for (Nodo actual = nodo; actual.padre != null; actual = actual.padre) {

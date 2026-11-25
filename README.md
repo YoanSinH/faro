@@ -35,6 +35,23 @@ mvn package && java -jar target/faro.jar verificar
 - Los seis niveles del capitulo 1 en JSON, cargados desde recursos.
 - Solucionador por busqueda en anchura que verifica que cada nivel tenga solucion dentro de su
   energia y que el optimo declarado sea realmente el minimo.
+- Javadoc completo de la API y sitio generado en `docs/javadoc/`.
+
+## Documentacion
+
+Todo el codigo esta documentado con Javadoc: cada clase, constructor, metodo y constante publica
+tiene su comentario, con `@param`, `@return` y `@throws` donde corresponde. El sitio generado se
+entrega en `docs/javadoc/`: abrir `docs/javadoc/index.html` en el navegador.
+
+Para regenerarlo:
+
+```bash
+mvn javadoc:javadoc     # deja el sitio en target/reports/apidocs
+mvn package             # ademas genera el javadoc jar
+```
+
+La generacion corre con `doclint` en modo estricto: si a un miembro le falta un `@param` o una
+etiqueta esta mal escrita, la compilacion del Javadoc avisa.
 
 ## Que falta (Entregas 3 y 4)
 
