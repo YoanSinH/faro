@@ -46,6 +46,7 @@ public final class Interprete {
     private final Deque<Marco> pila = new ArrayDeque<>();
     private final List<Evento> eventos = new ArrayList<>();
     private Estado estado = Estado.EN_CURSO;
+    private Instruccion actual;
 
     /**
      * Prepara la ejecucion de un programa sobre un nivel.
@@ -126,6 +127,7 @@ public final class Interprete {
      * @param instruccion bloque atomico que se ejecuta
      */
     private void ejecutarAtomica(Instruccion instruccion) {
+        this.actual = instruccion;
         instruccion.ejecutar(contexto);
         contexto.registrarInstruccion();
         eventos.add(new Evento(eventos.size() + 1, instruccion.texto(), contexto.posicion(),
@@ -210,6 +212,18 @@ public final class Interprete {
      */
     public Nivel nivel() {
         return nivel;
+    }
+
+    /**
+     * Devuelve el bloque atomico que se ejecuto en el ultimo paso.
+     *
+     * <p>La interfaz lo usa para resaltar la instruccion activa en el editor. Es el mismo objeto
+     * que el jugador agrego al programa, asi que alcanza con compararlo por identidad.</p>
+     *
+     * @return la ultima instruccion ejecutada, o vacio si todavia no se ejecuto ninguna
+     */
+    public java.util.Optional<Instruccion> instruccionActual() {
+        return java.util.Optional.ofNullable(actual);
     }
 
     /**
