@@ -1,0 +1,25 @@
+{
+  "id": 9,
+  "nombre": "La grieta",
+  "tablero": 9,
+  "energia": 50,
+  "bloques": 31,
+  "optimo": 27,
+  "objetivo": {
+    "faros": 2,
+    "volverALaBase": true
+  },
+  "direccion": "N",
+  "mapa": [
+    ".........",
+    ".........",
+    "..F.....F",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "....B...."
+  ],
+  "descripcion": "Tres faros lejos de la base: la ruta se arma una sola vez y se ejecuta sin pausa."
+}

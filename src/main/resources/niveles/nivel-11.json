@@ -1,0 +1,25 @@
+{
+  "id": 11,
+  "nombre": "Los dos muros",
+  "tablero": 9,
+  "energia": 65,
+  "bloques": 40,
+  "optimo": 36,
+  "objetivo": {
+    "faros": 3,
+    "volverALaBase": true
+  },
+  "direccion": "N",
+  "mapa": [
+    "F........",
+    ".........",
+    "..#####..",
+    "........F",
+    "....B....",
+    "..#####..",
+    ".........",
+    "........F",
+    "........."
+  ],
+  "descripcion": "Dos muros paralelos parten el tablero en tres: hay un orden que evita cruzar de mas."
+}

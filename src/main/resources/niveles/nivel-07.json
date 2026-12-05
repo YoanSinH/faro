@@ -1,0 +1,25 @@
+{
+  "id": 7,
+  "nombre": "Dos faros",
+  "tablero": 9,
+  "energia": 30,
+  "bloques": 23,
+  "optimo": 19,
+  "objetivo": {
+    "faros": 2,
+    "volverALaBase": true
+  },
+  "direccion": "N",
+  "mapa": [
+    ".........",
+    ".........",
+    "..F...F..",
+    ".........",
+    ".........",
+    ".........",
+    "....B....",
+    ".........",
+    "........."
+  ],
+  "descripcion": "Otra vez dos faros, pero el tablero es mas grande y la niebla tapa casi todo."
+}

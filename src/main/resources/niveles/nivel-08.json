@@ -1,0 +1,25 @@
+{
+  "id": 8,
+  "nombre": "El muelle",
+  "tablero": 9,
+  "energia": 35,
+  "bloques": 25,
+  "optimo": 21,
+  "objetivo": {
+    "faros": 2,
+    "volverALaBase": true
+  },
+  "direccion": "N",
+  "mapa": [
+    ".........",
+    "..#####..",
+    "..F...#..",
+    "........#",
+    "...B....#",
+    "..#.....F",
+    "..#......",
+    "..#####..",
+    "........."
+  ],
+  "descripcion": "Un muelle encerrado entre rocas: hay que decidir por donde salir y por donde volver."
+}

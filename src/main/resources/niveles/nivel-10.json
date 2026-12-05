@@ -1,0 +1,25 @@
+{
+  "id": 10,
+  "nombre": "Piedra en medio",
+  "tablero": 9,
+  "energia": 55,
+  "bloques": 36,
+  "optimo": 32,
+  "objetivo": {
+    "faros": 3,
+    "volverALaBase": true
+  },
+  "direccion": "N",
+  "mapa": [
+    ".........",
+    ".F.....F.",
+    ".........",
+    ".........",
+    "....#....",
+    ".........",
+    "..F......",
+    ".........",
+    "....B...."
+  ],
+  "descripcion": "Una roca en el centro obliga a rodearla dos veces en la misma partida."
+}

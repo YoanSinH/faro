@@ -16,16 +16,16 @@ class LectorNivelesTest {
     private final LectorNiveles lector = new LectorNiveles();
 
     @Test
-    @DisplayName("carga los seis niveles del capitulo 1 en orden")
-    void cargaLosSeis() {
+    @DisplayName("carga los doce niveles en orden")
+    void cargaLosDoce() {
         List<Nivel> niveles = lector.cargarTodos();
 
-        assertEquals(6, niveles.size());
+        assertEquals(12, niveles.size());
         for (int i = 0; i < niveles.size(); i++) {
             assertEquals(i + 1, niveles.get(i).id());
         }
         assertEquals("El primer paso", niveles.get(0).nombre());
-        assertEquals("La vuelta larga", niveles.get(5).nombre());
+        assertEquals("La travesia", niveles.get(11).nombre());
     }
 
     @Test
