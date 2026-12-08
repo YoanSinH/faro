@@ -104,6 +104,9 @@ public final class PanelResultado {
         Button menu = new Button("MENÚ");
         menu.getStyleClass().add("boton-secundario");
         menu.setOnAction(e -> app.mostrarMenu());
+        for (Button b : new Button[]{otra, seguir, menu}) {
+            b.setMinWidth(Region.USE_PREF_SIZE);
+        }
         HBox botones = new HBox(10, otra, seguir, menu);
         botones.setPadding(new Insets(14, 0, 0, 0));
 
