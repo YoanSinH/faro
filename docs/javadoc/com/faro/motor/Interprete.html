@@ -85,6 +85,7 @@ initTheme();
 <li><a href="#contexto()" tabindex="0">contexto()</a></li>
 <li><a href="#programa()" tabindex="0">programa()</a></li>
 <li><a href="#nivel()" tabindex="0">nivel()</a></li>
+<li><a href="#instruccionActual()" tabindex="0">instruccionActual()</a></li>
 <li><a href="#eventos()" tabindex="0">eventos()</a></li>
 </ol>
 </li>
@@ -162,24 +163,29 @@ detenerse exactamente en el bloque que produjo el error.</p>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Devuelve la traza de pasos ejecutados hasta el momento.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../modelo/Nivel.html" title="class in com.faro.modelo">Nivel</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nivel()" class="member-name-link">nivel</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Optional.html" title="class in java.util" class="external-link">Optional</a><wbr>&lt;<a href="Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#instruccionActual()" class="member-name-link">instruccionActual</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Devuelve el bloque atomico que se ejecuto en el ultimo paso.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../modelo/Nivel.html" title="class in com.faro.modelo">Nivel</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nivel()" class="member-name-link">nivel</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Devuelve el nivel que se esta jugando.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Estado.html" title="enum class in com.faro.motor">Estado</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#paso()" class="member-name-link">paso</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Estado.html" title="enum class in com.faro.motor">Estado</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#paso()" class="member-name-link">paso</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Ejecuta hasta la proxima instruccion atomica y devuelve el estado resultante.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Programa.html" title="class in com.faro.motor">Programa</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#programa()" class="member-name-link">programa</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Programa.html" title="class in com.faro.motor">Programa</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#programa()" class="member-name-link">programa</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Devuelve el programa que se esta ejecutando.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Resultado.html" title="class in com.faro.motor">Resultado</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resultado()" class="member-name-link">resultado</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Resultado.html" title="class in com.faro.motor">Resultado</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resultado()" class="member-name-link">resultado</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Arma el resultado con lo ejecutado hasta el momento.</div>
 </div>
 </div>
@@ -316,6 +322,22 @@ decide entre exito e incompleto.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>el nivel en curso</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="instruccionActual()">
+<h3>instruccionActual</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Optional.html" title="class in java.util" class="external-link">Optional</a>&lt;<a href="Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&gt;</span>&nbsp;<span class="element-name">instruccionActual</span>()</div>
+<div class="block">Devuelve el bloque atomico que se ejecuto en el ultimo paso.
+
+<p>La interfaz lo usa para resaltar la instruccion activa en el editor. Es el mismo objeto
+que el jugador agrego al programa, asi que alcanza con compararlo por identidad.</p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>la ultima instruccion ejecutada, o vacio si todavia no se ejecuto ninguna</dd>
 </dl>
 </div>
 </section>

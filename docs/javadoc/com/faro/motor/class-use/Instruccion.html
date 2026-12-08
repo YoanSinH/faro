@@ -75,6 +75,8 @@ initTheme();
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="#com.faro.motor">com.faro.motor</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><a href="#com.faro.vista">com.faro.vista</a></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
@@ -147,14 +149,19 @@ initTheme();
 <div class="col-last odd-row-color">
 <div class="block">Devuelve las instrucciones del cuerpo.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/List.html" title="interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Programa.</span><code><a href="../Programa.html#instrucciones()" class="member-name-link">instrucciones</a>()</code></div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Optional.html" title="class in java.util" class="external-link">Optional</a><wbr>&lt;<a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Interprete.</span><code><a href="../Interprete.html#instruccionActual()" class="member-name-link">instruccionActual</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">Devuelve los bloques del nivel superior del programa.</div>
+<div class="block">Devuelve el bloque atomico que se ejecuto en el ultimo paso.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/List.html" title="interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&gt;</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Condicional.</span><code><a href="../Condicional.html#siNo()" class="member-name-link">siNo</a>()</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Programa.</span><code><a href="../Programa.html#instrucciones()" class="member-name-link">instrucciones</a>()</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Devuelve los bloques del nivel superior del programa.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/List.html" title="interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Condicional.</span><code><a href="../Condicional.html#siNo()" class="member-name-link">siNo</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">Returns the value of the <a href="../../../../com/faro/motor/Condicional.html#param-siNo"><code>siNo</code></a> record component.</div>
 </div>
 </div>
@@ -210,6 +217,27 @@ initTheme();
  <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/List.html" title="interface in java.util" class="external-link">List</a>&lt;<a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&gt;&nbsp;cuerpo)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Valida las vueltas y copia el cuerpo para que el bloque sea inmutable.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="com.faro.vista">
+<h2>Uses of <a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a> in <a href="../../vista/package-summary.html">com.faro.vista</a></h2>
+<div class="caption"><span>Methods in <a href="../../vista/package-summary.html">com.faro.vista</a> with parameters of type <a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">EditorPrograma.</span><code><a href="../../vista/EditorPrograma.html#agregar(com.faro.motor.Instruccion)" class="member-name-link">agregar</a><wbr>(<a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&nbsp;instruccion)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Agrega un bloque al final del programa si entra en el presupuesto.</div>
+</div>
+<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">EditorPrograma.</span><code><a href="../../vista/EditorPrograma.html#resaltar(com.faro.motor.Instruccion)" class="member-name-link">resaltar</a><wbr>(<a href="../Instruccion.html" title="interface in com.faro.motor">Instruccion</a>&nbsp;instruccion)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Resalta el bloque que se esta ejecutando.</div>
 </div>
 </div>
 </section>

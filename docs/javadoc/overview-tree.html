@@ -71,7 +71,8 @@ initTheme();
 <li><a href="com/faro/io/package-tree.html">com.faro.io</a>, </li>
 <li><a href="com/faro/modelo/package-tree.html">com.faro.modelo</a>, </li>
 <li><a href="com/faro/motor/package-tree.html">com.faro.motor</a>, </li>
-<li><a href="com/faro/puntaje/package-tree.html">com.faro.puntaje</a></li>
+<li><a href="com/faro/puntaje/package-tree.html">com.faro.puntaje</a>, </li>
+<li><a href="com/faro/vista/package-tree.html">com.faro.vista</a></li>
 </ul>
 <section class="hierarchy">
 <h2 title="Class Hierarchy">Class Hierarchy</h2>
@@ -79,12 +80,55 @@ initTheme();
 <li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Object.html" class="type-name-link external-link" title="class in java.lang">Object</a>
 <ul>
 <li class="circle">com.faro.<a href="com/faro/App.html" class="type-name-link" title="class in com.faro">App</a></li>
+<li class="circle">javafx.application.Application
+<ul>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/FaroApp.html" class="type-name-link" title="class in com.faro.vista">FaroApp</a> (implements com.faro.vista.<a href="com/faro/vista/Navegacion.html" title="interface in com.faro.vista">Navegacion</a>)</li>
+</ul>
+</li>
 <li class="circle">com.faro.motor.<a href="com/faro/motor/Contexto.html" class="type-name-link" title="class in com.faro.motor">Contexto</a></li>
 <li class="circle">com.faro.motor.<a href="com/faro/motor/Interprete.html" class="type-name-link" title="class in com.faro.motor">Interprete</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Lanzador.html" class="type-name-link" title="class in com.faro.vista">Lanzador</a></li>
 <li class="circle">com.faro.io.<a href="com/faro/io/LectorNiveles.html" class="type-name-link" title="class in com.faro.io">LectorNiveles</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Niebla.html" class="type-name-link" title="class in com.faro.vista">Niebla</a></li>
+<li class="circle">javafx.scene.Node (implements javafx.event.EventTarget, javafx.css.Styleable)
+<ul>
+<li class="circle">javafx.scene.canvas.Canvas
+<ul>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/TableroView.html" class="type-name-link" title="class in com.faro.vista">TableroView</a></li>
+</ul>
+</li>
+<li class="circle">javafx.scene.Parent
+<ul>
+<li class="circle">javafx.scene.layout.Region
+<ul>
+<li class="circle">javafx.scene.layout.Pane
+<ul>
+<li class="circle">javafx.scene.layout.VBox
+<ul>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/EditorPrograma.html" class="type-name-link" title="class in com.faro.vista">EditorPrograma</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/PanelResultado.html" class="type-name-link" title="class in com.faro.vista">PanelResultado</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/PantallaAyuda.html" class="type-name-link" title="class in com.faro.vista">PantallaAyuda</a> (implements com.faro.vista.<a href="com/faro/vista/Pantalla.html" title="interface in com.faro.vista">Pantalla</a>)</li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/PantallaJuego.html" class="type-name-link" title="class in com.faro.vista">PantallaJuego</a> (implements com.faro.vista.<a href="com/faro/vista/Pantalla.html" title="interface in com.faro.vista">Pantalla</a>)</li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/PantallaMenu.html" class="type-name-link" title="class in com.faro.vista">PantallaMenu</a> (implements com.faro.vista.<a href="com/faro/vista/Pantalla.html" title="interface in com.faro.vista">Pantalla</a>)</li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/PantallaNiveles.html" class="type-name-link" title="class in com.faro.vista">PantallaNiveles</a> (implements com.faro.vista.<a href="com/faro/vista/Pantalla.html" title="interface in com.faro.vista">Pantalla</a>)</li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/PantallaRanking.html" class="type-name-link" title="class in com.faro.vista">PantallaRanking</a> (implements com.faro.vista.<a href="com/faro/vista/Pantalla.html" title="interface in com.faro.vista">Pantalla</a>)</li>
 <li class="circle">com.faro.motor.<a href="com/faro/motor/Programa.html" class="type-name-link" title="class in com.faro.motor">Programa</a></li>
 <li class="circle">com.faro.herramientas.<a href="com/faro/herramientas/Programas.html" class="type-name-link" title="class in com.faro.herramientas">Programas</a></li>
 <li class="circle">com.faro.puntaje.<a href="com/faro/puntaje/Puntaje.html" class="type-name-link" title="class in com.faro.puntaje">Puntaje</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Sesion.html" class="type-name-link" title="class in com.faro.vista">Sesion</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Sesion.Datos.html" class="type-name-link" title="class in com.faro.vista">Sesion.Datos</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Sesion.Marca.html" class="type-name-link" title="class in com.faro.vista">Sesion.Marca</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Sesion.Registro.html" class="type-name-link" title="class in com.faro.vista">Sesion.Registro</a></li>
 <li class="circle">com.faro.herramientas.<a href="com/faro/herramientas/Solucionador.html" class="type-name-link" title="class in com.faro.herramientas">Solucionador</a></li>
 <li class="circle">com.faro.modelo.<a href="com/faro/modelo/Tablero.html" class="type-name-link" title="class in com.faro.modelo">Tablero</a></li>
 <li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Throwable.html" class="type-name-link external-link" title="class in java.lang">Throwable</a> (implements java.io.<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/Serializable.html" title="interface in java.io" class="external-link">Serializable</a>)
@@ -108,6 +152,8 @@ initTheme();
 <h2 title="Interface Hierarchy">Interface Hierarchy</h2>
 <ul>
 <li class="circle">com.faro.motor.<a href="com/faro/motor/Instruccion.html" class="type-name-link" title="interface in com.faro.motor">Instruccion</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Navegacion.html" class="type-name-link" title="interface in com.faro.vista">Navegacion</a></li>
+<li class="circle">com.faro.vista.<a href="com/faro/vista/Pantalla.html" class="type-name-link" title="interface in com.faro.vista">Pantalla</a></li>
 </ul>
 </section>
 <section class="hierarchy">

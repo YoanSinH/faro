@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.faro"},{"l":"com.faro.herramientas"},{"l":"com.faro.io"},{"l":"com.faro.modelo"},{"l":"com.faro.motor"},{"l":"com.faro.puntaje"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.faro"},{"l":"com.faro.herramientas"},{"l":"com.faro.io"},{"l":"com.faro.modelo"},{"l":"com.faro.motor"},{"l":"com.faro.puntaje"},{"l":"com.faro.vista"}];updateSearchResults();

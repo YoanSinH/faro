@@ -1,9 +1,11 @@
-# FARO - motor del juego
+# FARO - juego de puzles de programacion
 
 Juego de puzles de programacion para *Paradigmas de programacion*.
-Esta entrega es el **motor**: el modelo del tablero, el interprete del lenguaje Luz, los seis
-niveles del capitulo 1, el solucionador que los valida y la consola que los muestra.
-La interfaz JavaFX llega en la Entrega 3.
+El jugador no mueve al personaje: escribe el programa que lo mueve, lo ejecuta y corrige el plan
+cuando falla.
+
+Incluye el **motor** (modelo, interprete del lenguaje Luz, solucionador), **doce niveles** de los
+capitulos 1 y 2, y la **interfaz grafica en JavaFX** con editor de bloques, niebla y ranking.
 
 ## Requisitos
 
@@ -15,12 +17,19 @@ La interfaz JavaFX llega en la Entrega 3.
 ## Como correr
 
 ```bash
-mvn test                                  # 51 pruebas
-mvn exec:java -Dexec.args="verificar"     # resuelve y verifica los seis niveles
-mvn exec:java -Dexec.args="listar"        # tabla de niveles
-mvn exec:java -Dexec.args="mostrar 3"     # dibuja un tablero
-mvn exec:java -Dexec.args="resolver 6"    # solucion mas corta, paso a paso
-mvn package && java -jar target/faro.jar verificar
+mvn test                                                        # 59 pruebas
+mvn javafx:run                                                  # abre el juego
+
+# la consola del motor sigue disponible
+mvn exec:java -Dexec.mainClass=com.faro.App -Dexec.args="verificar"
+mvn exec:java -Dexec.mainClass=com.faro.App -Dexec.args="mostrar 3"
+mvn exec:java -Dexec.mainClass=com.faro.App -Dexec.args="resolver 6"
+```
+
+Si JavaFX se queja del module path, el lanzador alternativo funciona igual:
+
+```bash
+mvn exec:java -Dexec.mainClass=com.faro.vista.Lanzador
 ```
 
 ## Que hay hecho
@@ -53,9 +62,30 @@ mvn package             # ademas genera el javadoc jar
 La generacion corre con `doclint` en modo estricto: si a un miembro le falta un `@param` o una
 etiqueta esta mal escrita, la compilacion del Javadoc avisa.
 
-## Que falta (Entregas 3 y 4)
+## La interfaz
 
-Interfaz JavaFX, editor de bloques, niebla, ranking en disco, capitulos 2 a 4.
+| Pantalla | Que hace |
+|---|---|
+| Menu | Cuatro accesos: jugar, niveles, como jugar y ranking. |
+| Niveles | Doce tarjetas con las estrellas conseguidas. |
+| Juego | Tablero con niebla al centro, estado a la izquierda y editor de bloques a la derecha. |
+| Resultado | Estrellas, desglose del puntaje y registro de la marca en el ranking. |
+| Ranking | Las diez mejores marcas por nivel, guardadas en disco. |
+
+El tablero se dibuja en un lienzo: cada celda se pinta segun el tipo, el farero lleva una flecha con
+su orientacion y los faros encendidos abren un halo. La niebla es una regla de la vista: el motor
+conoce todo el mapa y la pantalla decide que mostrar.
+
+Las capturas de `docs/capturas/` son las que genera el propio juego con `-Dfaro.captura`.
+
+## Atajos
+
+`Enter` ejecuta o pausa, `Supr` borra el ultimo bloque, `Esc` vuelve a la seleccion de niveles.
+
+## Que falta (Entrega 4)
+
+Capitulos 3 y 4: bucles y condicionales en los niveles, con el editor en arbol que ya soporta el
+motor pero que la interfaz todavia no expone.
 
 ## Arquitectura
 
@@ -106,7 +136,7 @@ Sensores: `obstaculo adelante`, `faro adelante`, `bateria baja` (menos de un cua
 El nivel se valida al cargarse: filas parejas, una sola base, al menos un faro, la cantidad de
 faros del mapa igual a la del objetivo y `optimo <= bloques`.
 
-## Los seis niveles del capitulo 1
+## Los doce niveles
 
 | ID | Nombre | Tablero | Faros | Energia | Bloques | Optimo |
 |---|---|---|---|---|---|---|
@@ -116,6 +146,12 @@ faros del mapa igual a la del objetivo y `optimo <= bloques`.
 | 4 | La vuelta | 7x7 | 2 | 25 | 21 | 17 |
 | 5 | El pasillo | 7x7 | 3 | 30 | 23 | 19 |
 | 6 | La vuelta larga | 6x7 | 3 | 35 | 26 | 22 |
+| 7 | Dos faros | 9x9 | 2 | 30 | 23 | 19 |
+| 8 | El muelle | 9x9 | 2 | 35 | 25 | 21 |
+| 9 | La grieta | 9x9 | 2 | 50 | 31 | 27 |
+| 10 | Piedra en medio | 9x9 | 3 | 55 | 36 | 32 |
+| 11 | Los dos muros | 9x9 | 3 | 65 | 40 | 36 |
+| 12 | La travesia | 9x9 | 4 | 65 | 43 | 39 |
 
 La energia de cada nivel es 2,5 veces el costo de la ruta optima: con la ruta perfecta quedan
 justo el 60% de la energia, que es lo que pide la tercera estrella.
