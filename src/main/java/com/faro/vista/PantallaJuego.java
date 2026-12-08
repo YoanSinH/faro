@@ -400,6 +400,22 @@ public final class PantallaJuego implements Pantalla {
     }
 
     /**
+     * Carga la solucion del nivel y la ejecuta con la animacion real.
+     *
+     * <p>Se usa para probar el camino completo del boton Ejecutar sin una persona
+     * apretando el boton.</p>
+     */
+    public void autoejecutar() {
+        cargarSolucion();
+        if (animacion == null) {
+            animacion = new Timeline(new KeyFrame(PASO_BASE, e -> unPaso()));
+            animacion.setCycleCount(Timeline.INDEFINITE);
+        }
+        animacion.setRate(8);
+        alternarEjecucion();
+    }
+
+    /**
      * Carga en el editor el programa optimo del nivel, sin ejecutarlo.
      *
      * <p>Se usa para revisar la pantalla con un programa armado y para las capturas del

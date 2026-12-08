@@ -164,6 +164,10 @@ public final class FaroApp extends Application implements Navegacion {
             mostrar(juego);
             if (cual.startsWith("resultado:")) {
                 juego.demostrarVictoria();
+            } else if ("auto".equals(System.getProperty("faro.programa"))) {
+                PauseTransition arranque = new PauseTransition(Duration.millis(400));
+                arranque.setOnFinished(x -> juego.autoejecutar());
+                arranque.play();
             } else if ("solucion".equals(System.getProperty("faro.programa"))) {
                 juego.cargarSolucion();
             }
@@ -175,7 +179,8 @@ public final class FaroApp extends Application implements Navegacion {
             mostrarAyuda();
         }
 
-        PauseTransition espera = new PauseTransition(Duration.millis(1200));
+        PauseTransition espera = new PauseTransition(
+                Duration.millis(Long.getLong("faro.espera", 1200L)));
         espera.setOnFinished(e -> {
             try {
                 WritableImage imagen = escenario.getScene().snapshot(null);
