@@ -96,10 +96,10 @@ public final class PanelResultado {
         marca.setPadding(new Insets(8, 0, 0, 0));
 
         Button otra = new Button("REINTENTAR");
-        otra.getStyleClass().add("boton-principal");
+        otra.getStyleClass().add("boton-secundario");
         otra.setOnAction(e -> reintentar.run());
         Button seguir = new Button("SIGUIENTE NIVEL ›");
-        seguir.getStyleClass().add("boton-secundario");
+        seguir.getStyleClass().add("boton-principal");
         seguir.setOnAction(e -> siguiente.run());
         Button menu = new Button("MENÚ");
         menu.getStyleClass().add("boton-secundario");
@@ -127,9 +127,9 @@ public final class PanelResultado {
      */
     private static HBox fila(String concepto, String valor) {
         Label izquierda = new Label(concepto);
-        izquierda.setStyle("-fx-font-size: 12px; -fx-text-fill: #b7c7d6;");
+        izquierda.setStyle("-fx-font-size: 13px; -fx-text-fill: #cfdbe6;");
         Label derecha = new Label(valor);
-        derecha.setStyle("-fx-font-size: 12px; -fx-text-fill: #ffffff; -fx-font-weight: bold;");
+        derecha.setStyle("-fx-font-size: 13px; -fx-text-fill: #ffffff; -fx-font-weight: bold;");
         Region resorte = new Region();
         HBox.setHgrow(resorte, javafx.scene.layout.Priority.ALWAYS);
         HBox fila = new HBox(izquierda, resorte, derecha);

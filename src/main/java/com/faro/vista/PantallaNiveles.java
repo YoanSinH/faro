@@ -55,19 +55,18 @@ public final class PantallaNiveles implements Pantalla {
 
         FlowPane grilla = new FlowPane(16, 16);
         grilla.setPrefWrapLength(1100);
-        grilla.setAlignment(Pos.TOP_CENTER);
+        grilla.setAlignment(Pos.CENTER);
         for (Nivel nivel : app.niveles()) {
             grilla.getChildren().add(tarjeta(nivel));
         }
 
-        VBox cuerpo = new VBox(10, titulo, grilla);
-        VBox.setVgrow(grilla, Priority.ALWAYS);
-
         BorderPane raiz = new BorderPane();
         raiz.setPadding(new Insets(28, 40, 28, 40));
-        VBox arriba = new VBox(14, encabezado, cuerpo);
-        BorderPane.setMargin(arriba, new Insets(0, 0, 0, 0));
+        VBox arriba = new VBox(14, encabezado, titulo);
         raiz.setTop(arriba);
+        raiz.setCenter(grilla);
+        BorderPane.setAlignment(grilla, Pos.CENTER);
+        BorderPane.setMargin(grilla, new Insets(18, 0, 0, 0));
         raiz.getStyleClass().add("pantalla");
         return raiz;
     }
