@@ -72,7 +72,7 @@
 .velo { -fx-background-color: rgba(5, 11, 18, 0.78); }
 .tarjeta-resultado {
     -fx-background-color: #111f2c; -fx-background-radius: 10;
-    -fx-border-color: #2b4256; -fx-border-radius: 10; -fx-padding: 26 34 26 34;
+    -fx-border-color: #2b4256; -fx-border-radius: 10; -fx-padding: 20 32 20 32;
 }
 .rotulo { -fx-font-size: 10px; -fx-text-fill: #35c3b0; -fx-font-weight: bold; }
 .tabla { -fx-background-color: transparent; -fx-control-inner-background: #111f2c; }

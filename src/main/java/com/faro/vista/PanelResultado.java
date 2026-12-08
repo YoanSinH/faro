@@ -51,7 +51,7 @@ public final class PanelResultado {
         rotulo.getStyleClass().add("rotulo");
 
         Label estrellasTexto = new Label("★".repeat(estrellas) + "☆".repeat(3 - estrellas));
-        estrellasTexto.setStyle("-fx-font-size: 34px; -fx-text-fill: #f0a93b;");
+        estrellasTexto.setStyle("-fx-font-size: 30px; -fx-text-fill: #f0a93b;");
 
         Label nombre = new Label(nivel.nombre());
         nombre.getStyleClass().add("nivel-nombre");
@@ -67,12 +67,12 @@ public final class PanelResultado {
                 fila("Energía restante " + energiaRestante + "/" + nivel.energia(),
                         "+" + Math.round(Puntaje.BONO_ENERGIA
                                 * (energiaRestante / (float) nivel.energia()))));
-        desglose.setPadding(new Insets(10, 0, 6, 0));
+        desglose.setPadding(new Insets(6, 0, 4, 0));
 
         Label totalRotulo = new Label("PUNTAJE");
         totalRotulo.getStyleClass().add("etiqueta-gris");
         Label total = new Label(String.valueOf(puntaje));
-        total.setStyle("-fx-font-size: 34px; -fx-text-fill: #f0a93b; -fx-font-weight: bold;");
+        total.setStyle("-fx-font-size: 30px; -fx-text-fill: #f0a93b; -fx-font-weight: bold;");
         Region resorte = new Region();
         HBox.setHgrow(resorte, javafx.scene.layout.Priority.ALWAYS);
         HBox lineaTotal = new HBox(totalRotulo, resorte, total);
@@ -110,6 +110,7 @@ public final class PanelResultado {
         VBox tarjeta = new VBox(6, rotulo, estrellasTexto, nombre, desglose, lineaTotal, marca, botones);
         tarjeta.getStyleClass().add("tarjeta-resultado");
         tarjeta.setMaxWidth(460);
+        tarjeta.setMaxHeight(Region.USE_PREF_SIZE);
         tarjeta.setAlignment(Pos.CENTER_LEFT);
 
         StackPane velo = new StackPane(tarjeta);
